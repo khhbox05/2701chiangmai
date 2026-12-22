@@ -1,6 +1,5 @@
 import zipfile,re,json,sys,os,datetime,subprocess,tempfile,urllib.request,concurrent.futures as cf,xml.etree.ElementTree as ET
 YEAR=2027
-STOP_ROW=100  # rows from here down are private notes, never read
 AREAS=['尼曼區','古城區','濱河區','北門區','其他']
 CATS=['咖啡甜點','餐廳','雜貨','其他']
 NS='{http://schemas.openxmlformats.org/spreadsheetml/2006/main}'
@@ -71,7 +70,7 @@ def norm(n):return re.sub(r'[\s\W_]+','',re.sub(r'^(早餐|午餐|晚餐)[：:]'
 
 def build(path):
     cells,links=load(path)
-    rows=min(max(int(re.sub(r'\D','',k)) for k in cells),STOP_ROW-1)
+    rows=max(int(re.sub(r'\D','',k)) for k in cells)
     def g(col,r):return cells.get(f'{col}{r}',('',None))
     def s(col,r):return (g(col,r)[0] or '').strip()
     # columns are found by their row-1 title, so inserting a column does not shift them
