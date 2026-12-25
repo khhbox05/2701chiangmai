@@ -79,9 +79,7 @@ a.map:focus-visible{outline:2px solid var(--chuo);outline-offset:2px}
 .chk{flex:none;width:18px;height:18px;margin:0 8px 0 0;vertical-align:-3px;touch-action:manipulation;accent-color:var(--chuo);cursor:pointer}
 .done .card{opacity:.6}
 .alt .card{border-left:3px solid #4fb6c9}
-.others{margin-top:14px}
-.others summary{cursor:pointer;color:var(--mute);border:1px solid var(--line);border-radius:8px;padding:10px 14px}
-.others[open] summary{margin-bottom:10px}
+.skip .card{opacity:.45;border-style:dashed}
 .done .name a.map,.done .nm{text-decoration:line-through;text-decoration-color:var(--mute)}
 .pill.prog{background:var(--chuo-soft);color:var(--chuo);font-family:var(--mono)}
 h3.reg{display:flex;align-items:baseline;gap:8px;font-size:15px;margin:22px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
@@ -210,8 +208,8 @@ function saveDone(){try{localStorage.setItem('chkcm27',JSON.stringify(DONE))}cat
 function itemHtml(it,wd,tid){
   var st=it.k==='stay',inf=it.k==='info',ck=!st&&!inf,key=tid+'|'+it.name,done=ck&&!!DONE[key];
   var closed=!!wd&&it.k==='shop'&&closedOn(it.note,wd);
-  var cls=(it.alt?'alt ':'')+(st?'stay':(it.k==='move'?'move':''))+(closed?' closed':'')+(done?' done':'');
-  var h='<li class="'+cls+(done&&HIDE?' gone':'')+'"><div class="card"><div class="row1"><span class="name">'+(ck?'<input type="checkbox" class="chk" data-k="'+encodeURIComponent(key)+'"'+(done?' checked':'')+' aria-label="已去過">':'')+(it.time?'<span class="t">'+esc(it.time)+'</span>':'')+(closed?'<span class="via off">公休</span>':'')+(it.tag?'<span class="via'+(it.k==='book'?' bk':'')+'">'+esc(it.tag)+'</span>':'')+(it.url&&/^https:\/\//.test(it.url)?'<a class="map" target="_blank" rel="noopener" href="'+esc(it.url)+'">'+esc(it.name)+'</a>':'<span class="nm">'+esc(it.name)+'</span>')+'</span>';
+  var cls=(it.alt?'alt ':'')+(it.skip?'skip ':'')+(st?'stay':(it.k==='move'?'move':''))+(closed?' closed':'')+(done?' done':'');
+  var h='<li class="'+cls+(done&&HIDE?' gone':'')+'"><div class="card"><div class="row1"><span class="name">'+(ck?'<input type="checkbox" class="chk" data-k="'+encodeURIComponent(key)+'"'+(done?' checked':'')+' aria-label="已去過">':'')+(it.time?'<span class="t">'+esc(it.time)+'</span>':'')+(closed?'<span class="via off">公休</span>':'')+(it.skip?'<span class="via">其他人</span>':'')+(it.tag?'<span class="via'+(it.k==='book'?' bk':'')+'">'+esc(it.tag)+'</span>':'')+(it.url&&/^https:\/\//.test(it.url)?'<a class="map" target="_blank" rel="noopener" href="'+esc(it.url)+'">'+esc(it.name)+'</a>':'<span class="nm">'+esc(it.name)+'</span>')+'</span>';
   var r=[];if(it.hours)r.push('<span class="hours">'+esc(it.hours)+'</span>');
   if(it.thb&&it.thb!=='0')r.push('<span class="yen">฿'+esc(it.thb)+'</span>');
   if(it.ntd&&it.ntd!=='0')r.push('<span class="yen">NT$'+esc(it.ntd)+'</span>');
@@ -238,9 +236,7 @@ function show(auto){
   var d=t.d,h='';J=jst();NOWMIN=(+J.hour)*60+(+J.minute);LIVE=t.type==='day'&&t.key===todayKey;
   if(t.type==='day'){
     h+='<div class="dayhead"><div class="pills"><h2>'+esc(d.date)+'</h2>'+(t.key===todayKey?'<span class="pill today">今天</span>':'')+areaChips(d)+'</div><span class="rt">'+tgBtn()+'</span></div>';
-    var li=function(it){return itemHtml(it,t.wd,t.id)},others=d.items.filter(function(it){return it.skip});
-    h+='<ol>'+d.items.filter(function(it){return !it.skip}).map(li).join('')+'</ol>';
-    if(others.length)h+='<details class="others"><summary>其他人的行程（'+others.length+'）</summary><ol>'+others.map(li).join('')+'</ol></details>';
+    h+='<ol>'+d.items.map(function(it){return itemHtml(it,t.wd,t.id)}).join('')+'</ol>';
   }else{
     var w=refWd(),list=d.items.filter(function(it){return !(w&&closedOn(it.note,w))}),any=false;
     h+='<div class="dayhead"><div class="pills"><h2>'+esc(d.title)+'</h2></div><span class="cost">備選清單 · '+list.length+' 家'+(list.length<d.items.length?'（已隱藏 '+(d.items.length-list.length)+' 家公休）':'')+'</span></div>'+bar(true);
