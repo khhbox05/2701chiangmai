@@ -25,6 +25,20 @@ def load(path):
         cells[c.get('r')]=(val,t)
     return cells,links
 
+FILLS={'FFF3F3F3':'skip','FF00FFFF':'alt'}  # very light gray = others' plan (folded), cyan = the replacement
+def marks(path):  # {row number: mark} from the background color of column C
+    z=zipfile.ZipFile(path);st=ET.fromstring(z.read('xl/styles.xml'))
+    fills=[]
+    for f in st.find(NS+'fills'):
+        p=f.find(NS+'patternFill');c=None if p is None else p.find(NS+'fgColor')
+        fills.append(c.get('rgb') if c is not None and p.get('patternType') not in (None,'none') else None)
+    xf=[int(x.get('fillId',0)) for x in st.find(NS+'cellXfs')]
+    out={}
+    for c in ET.fromstring(z.read('xl/worksheets/sheet1.xml')).iter(NS+'c'):
+        m=re.fullmatch(r'C(\d+)',c.get('r'));k=m and FILLS.get(fills[xf[int(c.get('s',0))]])
+        if k:out[int(m[1])]=k
+    return out
+
 def resolve(u):
     try:
         f=subprocess.run(['curl','-sL','-o','/dev/null','-w','%{url_effective}','--max-time','25',u],capture_output=True,text=True).stdout
@@ -90,7 +104,7 @@ def build(path):
         v=v.strip()
         return v if re.fullmatch(r'\d{1,2}:\d\d',v) else ''
     days=[];secs=[];extras=[];cur=None;kind=None;extra=False;lab='';nurl=0
-    warn=[]
+    warn=[];mark=marks(path)
     for r in range(2,rows+1):
         a=re.sub(r'\s+','',s('A',r));name=s('C',r)
         m=re.match(r'(\d+)/(\d+)（(.)）',a)
@@ -133,6 +147,7 @@ def build(path):
                 bk=re.sub(r'[＋+]*已?訂位[：:]?','',it['note']).strip()
                 it['note']=f'訂位：{bk}' if bk else ''
             if it['k']=='shop':it['cat']=cat_of(re.sub(r'^(早餐|午餐|晚餐)[：:]\s*','',n).strip(),it['note'])
+            if r in mark:it[mark[r]]=True
             add_off(it);cur['items'].append(it)
         else:
             add_off(it)
