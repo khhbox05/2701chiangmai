@@ -24,7 +24,7 @@ nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid
 .tabs b{display:block;font:500 15px var(--mono)}
 .tabs button[aria-selected=true]{background:var(--red);color:#fff}
 h2{font-size:22px;margin:20px 0 14px}
-.stop{display:grid;grid-template-columns:48px 1fr;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.stop{display:grid;grid-template-columns:48px 1fr;gap:10px;margin:10px 0;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
 .time{font:500 13px/26px var(--mono);color:var(--red-ink)}
 .name{font-weight:500;overflow-wrap:anywhere}
 .name a{color:inherit;text-decoration:none}
@@ -34,9 +34,13 @@ h2{font-size:22px;margin:20px 0 14px}
 .tag.off{background:var(--red-soft);color:var(--red-ink)}
 .move .name{color:var(--red-ink)}
 .stay{color:var(--mute)}
-.free{margin:14px 0;border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:14px 14px 6px}
+.free{margin:10px 0;border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:12px 14px}
+.free summary{list-style:none;cursor:pointer;position:relative;padding-right:24px}
+.free summary::-webkit-details-marker{display:none}
+.free summary::after{content:"▾";position:absolute;right:0;top:50%;transform:translateY(-50%);color:var(--mute)}
+.free[open] summary::after{content:"▴"}
+.free[open] summary{margin-bottom:6px}
 .free h3{margin:0;font-size:18px;color:var(--gold)}
-.free>.meta{margin-bottom:6px}
 .free h4{margin:12px 0 0;font:500 12px var(--sans);letter-spacing:.1em;color:var(--mute)}
 .pick{padding:8px 0;border-top:1px solid var(--line)}
 .free h4+.pick{margin-top:4px}
@@ -63,12 +67,13 @@ function body(it,wd){
   return '<div class="name">'+(shut?'<span class="tag off">本日公休</span>':'')+(it.book?'<span class="tag">已訂位</span>':'')+name(it)+'</div>'+(meta?'<div class="meta">'+esc(meta)+'</div>':'');
 }
 function free(it,wd){
-  var h='<section class="free"><h3>'+esc(it.name)+'</h3>'+(it.picks.length?'<div class="meta">推薦去處，想去哪就去哪</div>':'<div class="meta">'+esc([it.note,it.hours].filter(Boolean).join('・'))+'</div>');
+  if(!it.picks.length)return '<section class="free"><h3>'+esc(it.name)+'</h3><div class="meta">'+esc([it.note,it.hours].filter(Boolean).join('・'))+'</div></section>';
+  var h='<details class="free"><summary><h3>'+esc(it.name)+'</h3><div class="meta">'+it.picks.length+' 個推薦去處</div></summary>';
   CATS.forEach(function(c){
     var xs=it.picks.filter(function(p){return p.cat===c});if(!xs.length)return;
     h+='<h4>'+c+'</h4>'+xs.map(function(p){return '<div class="pick'+(closed(p,wd)?' closed':'')+'">'+body(p,wd)+'</div>'}).join('');
   });
-  return h+'</section>';
+  return h+'</details>';
 }
 function show(i,scroll){
   var d=G.days[i];
