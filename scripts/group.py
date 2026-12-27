@@ -1,5 +1,5 @@
 # Group page for travel companions, built from the 「團體版」 tab into group/index.html.
-# Blue rows are suggestions for the free-time block (a row named …自由行) above them.
+# Blue rows are suggestions for the block above them: a row named …自由行 or …附近.
 import csv,datetime,io,json,os,re,zipfile,xml.etree.ElementTree as ET
 import build
 
@@ -62,7 +62,7 @@ def parse(path):
         note=nomoney(s(head['說明'],r));off=s(head['公休'],r) if '公休' in head else ''
         it=dict(time=tm(r),name=name,note=note,hours=s(head['營業時間'],r),
                 off=off if re.search('休|僅',off) and '待確認' not in off else '',url=links.get(f'C{r}') or '')
-        if name.endswith('自由行'):
+        if name.endswith(('自由行','附近')):  # 「…附近」 is a sub-heading that groups the same way
             it.update(k='free',picks=[],name=name.replace('平河區','濱河區'));free=it;cur['items'].append(it);continue
         if r in blue and free is not None:
             it['cat']=kind_of(name,note);free['picks'].append(it);continue
