@@ -1,5 +1,6 @@
 import zipfile,re,json,sys,os,datetime,subprocess,tempfile,urllib.request,concurrent.futures as cf,xml.etree.ElementTree as ET
 YEAR=2027
+PAGE_DIR='me-52bc3ae0'  # personal page lives here; the site root points to the group page
 AREAS=['尼曼區','古城區','濱河區','北門區','其他']
 CATS=['咖啡甜點','餐廳','雜貨','其他']
 NS='{http://schemas.openxmlformats.org/spreadsheetml/2006/main}'
@@ -178,7 +179,7 @@ def main():
     d,warn=build(tmp)
     for w in warn:print('WARN',w)
     if len(d['days'])<1 or sum(len(x['items']) for x in d['days'])<10:sys.exit('parsed data looks wrong, aborting')
-    p=os.path.join(root,'index.html');h=open(p,encoding='utf-8').read()
+    p=os.path.join(root,PAGE_DIR,'index.html');h=open(p,encoding='utf-8').read()
     new,n=re.subn(r'var D=.*?;\nvar tabs',lambda m:'var D='+json.dumps(d,ensure_ascii=False,separators=(',',':'))+';\nvar tabs',h,count=1,flags=re.S)
     if n!=1:sys.exit('index.html marker not found')
     if new!=h:open(p,'w',encoding='utf-8').write(new);print('updated')
