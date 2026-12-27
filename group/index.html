@@ -34,16 +34,12 @@ h2{font-size:22px;margin:20px 0 14px}
 .tag.off{background:var(--red-soft);color:var(--red-ink)}
 .move .name{color:var(--red-ink)}
 .stay{color:var(--mute)}
-.free{margin:22px 0}
-.free h3{margin:0;font-size:18px;text-align:center}
-.free h3::after{content:"";display:block;width:32px;height:2px;background:var(--red);margin:8px auto}
-.free>.meta{text-align:center}
-.box{border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:10px 14px;margin-top:10px}
-.box h4{margin:0 0 2px;font:500 12px var(--sans);letter-spacing:.15em;color:var(--gold)}
-.pick{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 12px;padding:8px 0;align-items:baseline}
-.pick+.pick{border-top:1px dashed var(--line)}
-.pick .name{flex:1 1 55%}
-.pick .meta{margin-left:auto;text-align:right;max-width:100%}
+.free{margin:14px 0;border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:14px 14px 6px}
+.free h3{margin:0;font-size:18px;color:var(--gold)}
+.free>.meta{margin-bottom:6px}
+.free h4{margin:12px 0 0;font:500 12px var(--sans);letter-spacing:.1em;color:var(--mute)}
+.pick{padding:8px 0;border-top:1px solid var(--line)}
+.free h4+.pick{margin-top:4px}
 .closed{opacity:.45}
 .empty{color:var(--mute)}
 </style>
@@ -66,15 +62,11 @@ function body(it,wd){
   var shut=closed(it,wd),meta=[it.hours,it.off,it.note].filter(function(x,i,a){return x&&a.indexOf(x)===i&&!(i===2&&it.off&&x.indexOf(it.off)>-1)}).join('・');
   return '<div class="name">'+(shut?'<span class="tag off">本日公休</span>':'')+(it.book?'<span class="tag">已訂位</span>':'')+name(it)+'</div>'+(meta?'<div class="meta">'+esc(meta)+'</div>':'');
 }
-function pick(p,wd){
-  var shut=closed(p,wd),what=p.note.replace(/／?[一二三四五六日]+休/g,'').replace(/^／|／$/g,''),when=[p.hours,p.off].filter(Boolean).join('・');
-  return '<div class="pick'+(shut?' closed':'')+'"><div class="name">'+(shut?'<span class="tag off">本日公休</span>':'')+name(p)+'</div><div class="meta">'+[what,when].filter(Boolean).map(esc).join('<br>')+'</div></div>';
-}
 function free(it,wd){
-  var h='<section class="free"><h3>'+esc(it.name)+'</h3>'+(it.picks.length?'':'<div class="meta">'+esc([it.note,it.hours].filter(Boolean).join('・'))+'</div>');
+  var h='<section class="free"><h3>'+esc(it.name)+'</h3>'+(it.picks.length?'<div class="meta">推薦去處，想去哪就去哪</div>':'<div class="meta">'+esc([it.note,it.hours].filter(Boolean).join('・'))+'</div>');
   CATS.forEach(function(c){
     var xs=it.picks.filter(function(p){return p.cat===c});if(!xs.length)return;
-    h+='<div class="box"><h4>'+c+'</h4>'+xs.map(function(p){return pick(p,wd)}).join('')+'</div>';
+    h+='<h4>'+c+'</h4>'+xs.map(function(p){return '<div class="pick'+(closed(p,wd)?' closed':'')+'">'+body(p,wd)+'</div>'}).join('');
   });
   return h+'</section>';
 }
