@@ -183,4 +183,5 @@ def main():
     if n!=1:sys.exit('index.html marker not found')
     if new!=h:open(p,'w',encoding='utf-8').write(new);print('updated')
     else:print('no change')
+    import group;group.write(tmp)
 if __name__=='__main__':main()

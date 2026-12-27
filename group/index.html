@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#141010">
+<title>清邁漫遊・團體版</title>
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#141010;--surface:#1e1a19;--ink:#f6f2f1;--mute:#b3aaa8;--line:#342d2b;--red:#d9142c;--red-ink:#ff6b7d;--red-soft:#2b1519;--ok:#7ad99a;--ok-bg:#16301f;--gold:#e3a63d;color-scheme:dark;
+--sans:"Noto Sans TC","Hiragino Sans","PingFang TC",system-ui,sans-serif;--mono:"DM Mono",ui-monospace,Menlo,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);padding:0 16px 48px}
+.wrap{max-width:720px;margin:0 auto}
+header{padding:calc(28px + env(safe-area-inset-top,0px)) 0 12px}
+.eyebrow{font:500 12px var(--mono);letter-spacing:.12em;color:var(--red-ink)}
+h1{font-size:30px;line-height:1.2;margin:6px 0 0}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);margin:0 -16px;padding:env(safe-area-inset-top,0px) 16px 0}
+.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;max-width:720px;margin:0 auto;padding:8px 0}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:1 0 auto;border:0;background:none;color:var(--mute);font:14px var(--sans);padding:6px 10px;border-radius:6px;cursor:pointer;line-height:1.3}
+.tabs b{display:block;font:500 15px var(--mono)}
+.tabs button[aria-selected=true]{background:var(--red);color:#fff}
+h2{font-size:22px;margin:20px 0 14px}
+.stop{display:grid;grid-template-columns:48px 1fr;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.time{font:500 13px/26px var(--mono);color:var(--red-ink)}
+.name{font-weight:500;overflow-wrap:anywhere}
+.name a{color:inherit;text-decoration:none}
+.name a::after{content:" ↗";color:#e8663a;font-weight:400}
+.meta{color:var(--mute);font-size:13px}
+.tag{display:inline-block;font-size:12px;line-height:20px;border-radius:999px;padding:0 8px;margin-right:6px;background:var(--ok-bg);color:var(--ok);vertical-align:1px}
+.tag.off{background:var(--red-soft);color:var(--red-ink)}
+.move .name{color:var(--red-ink)}
+.stay{color:var(--mute)}
+.free{margin:14px 0;border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:14px 14px 6px}
+.free h3{margin:0;font-size:18px;color:var(--gold)}
+.free>.meta{margin-bottom:6px}
+.free h4{margin:12px 0 0;font:500 12px var(--sans);letter-spacing:.1em;color:var(--mute)}
+.pick{padding:8px 0;border-top:1px solid var(--line)}
+.free h4+.pick{margin-top:4px}
+.closed{opacity:.45}
+.empty{color:var(--mute)}
+</style>
+</head>
+<body>
+<header class="wrap"><div class="eyebrow">2027.01.05 – 01.12 ・ 桃園 ⇄ 清邁</div><h1>清邁漫遊・團體版</h1></header>
+<nav><div class="tabs" id="tabs" role="tablist"></div></nav>
+<main class="wrap" id="view"></main>
+<script>
+var G={"days":[{"key":"01/05","wd":"二","items":[{"time":"09:00","name":"桃園機場第一航廈－清邁機場","note":"CI851：TPE-CNX 07:20-10:25","hours":"","off":"","url":"","k":"move"},{"time":"","name":"Super Money Exchange","note":"換匯","hours":"08:30–17:30","off":"日休","url":"https://maps.app.goo.gl/bhE2o1Fb43WF1K62A","k":"stop"},{"time":"","name":"午餐：phithi","note":"珍珍朋友推薦","hours":"09:15–15:00","off":"","url":"https://maps.app.goo.gl/RcUZFtUgYbvAiPtz5","k":"stop"},{"time":"","name":"古城區自由行","note":"","hours":"","off":"","url":"","k":"free","picks":[{"time":"","name":"Carrot coffee cnx","note":"咖啡*／紅蘿蔔蛋糕","hours":"08:00–18:00","off":"","url":"https://maps.app.goo.gl/fsSKdkWVQnhVp8Ps7","cat":"咖啡甜點"},{"time":"","name":"Kalm​ Village​ Chiang Mai","note":"藝術村","hours":"09:30–18:30","off":"三休","url":"https://maps.app.goo.gl/FYz8d9yqiK9cEYbt8","cat":"其他"},{"time":"","name":"MINTNIMAL","note":"山竹冰淇淋","hours":"10:00–18:00","off":"","url":"https://maps.app.goo.gl/GZdfBt4i2sn3rC1Q7","cat":"咖啡甜點"},{"time":"","name":"柴迪隆寺","note":"不可穿著無袖、露肩露背、低胸、短褲裙等暴露服裝","hours":"05:00–22:30","off":"","url":"https://maps.app.goo.gl/GuiroJyRsrC3uEX36","cat":"其他"},{"time":"","name":"Circle shop","note":"選物店","hours":"15:00–23:00","off":"一休","url":"https://maps.app.goo.gl/Rnx2q67E2XjY1mMYA","cat":"雜貨"},{"time":"","name":"Den Souvenir","note":"選物店","hours":"10:00–21:00","off":"","url":"https://maps.app.goo.gl/HZBCEMhgL5QqEVKe8","cat":"雜貨"},{"time":"","name":"Dibdee & Objects","note":"選物店","hours":"10:00–18:00","off":"","url":"https://maps.app.goo.gl/iNM8iT4U3R7oqynM6","cat":"雜貨"},{"time":"","name":"Ceramics Chiangmai RORO เซรามิก เซรามิค เชียงใหม่","note":"陶器店","hours":"09:00–16:30","off":"","url":"https://maps.app.goo.gl/xmHM6mfANLdSB3e88","cat":"雜貨"},{"time":"","name":"Akha Ama Coffee ( The New Original )","note":"咖啡*","hours":"08:00–17:00","off":"","url":"https://maps.app.goo.gl/AxeWRgRZN3KwdoHT7","cat":"咖啡甜點"}]},{"time":"18:00","name":"晚餐：CHUM Northern Kitchen @Old City","note":"訂位：泰勒","hours":"17:00–22:00","off":"","url":"https://maps.app.goo.gl/JdQaEf8QTsgHRH6A8","k":"stop","book":true},{"time":"","name":"尼曼區自由行","note":"","hours":"","off":"","url":"","k":"free","picks":[{"time":"","name":"fimue","note":"選物店","hours":"08:00–20:00","off":"","url":"https://maps.app.goo.gl/5u4n8U5MeEgKH6HM6","cat":"雜貨"},{"time":"","name":"Rabbit8friends","note":"選物店","hours":"11:00–21:00","off":"日休","url":"https://maps.app.goo.gl/SY17vJUbFUmFziz1A","cat":"雜貨"},{"time":"","name":"Calm outdoors.cnx","note":"","hours":"11:00–22:00","off":"","url":"https://maps.app.goo.gl/eETyN9qiGSFkohGj6","cat":"其他"},{"time":"","name":"CHARLIE THAI TEA x KAME KAFE - Nimman Soi9","note":"泰奶","hours":"08:00–22:00","off":"","url":"https://maps.app.goo.gl/x4ykLro1TzhinbXw7","cat":"咖啡甜點"}]},{"time":"","name":"入住：Ai House Nimman清邁","note":"","hours":"","off":"","url":"https://maps.app.goo.gl/ibrYTrjM2Ziz22Rn7","k":"stay"}]},{"key":"01/06","wd":"三","items":[{"time":"","name":"清萊白廟一日行","note":"","hours":"","off":"","url":"","k":"stop"},{"time":"19:00","name":"晚餐：Parin Home Cooking (ปริญ โฮม คุกกิ้ง)","note":"訂位：John","hours":"14:00–22:00","off":"","url":"https://maps.app.goo.gl/cHLPoE3QUF3P447m8","k":"stop","book":true},{"time":"","name":"入住：Ai House Nimman清邁","note":"","hours":"","off":"","url":"https://maps.app.goo.gl/ibrYTrjM2Ziz22Rn7","k":"stay"}]},{"key":"01/07","wd":"四","items":[{"time":"08:30","name":"Me&Bacon","note":"訂位：John","hours":"08:30–17:00","off":"三休","url":"https://maps.app.goo.gl/EgVgFkpQ3qmhxRy1A","k":"stop","book":true},{"time":"","name":"尼曼區自由行","note":"香氛選物＋咖啡","hours":"08:30–20:00","off":"","url":"","k":"free","picks":[]},{"time":"12:30","name":"前往Lisu Lodge","note":"包車來回","hours":"","off":"","url":"https://maps.app.goo.gl/VhbrjZT3dWSj56Fv6","k":"move"},{"time":"14:00","name":"Lisu Lodge","note":"Explore authentic lifestyle activities","hours":"","off":"","url":"","k":"stop"},{"time":"","name":"入住：利素小屋 (Lisu Lodge)","note":"","hours":"","off":"","url":"http://maps.app.goo.gl/VhbrjZT3dWSj56Fv6","k":"stay"}]},{"key":"01/08","wd":"五","items":[{"time":"11:00","name":"Lisu Lodge 退房","note":"Breakfast is seved from 07:00 to 10:00","hours":"","off":"","url":"","k":"move"},{"time":"","name":"Flips & Flips Homemade Donuts","note":"甜甜圈","hours":"09:00–16:00","off":"四休","url":"https://maps.app.goo.gl/Yh3AXC8Cku7NhXT6A","k":"stop"},{"time":"","name":"午餐：โกกิก๋วยเตี๋ยวเนื้อ (Koki Beef Noodle)","note":"","hours":"10:00–18:00","off":"","url":"https://maps.app.goo.gl/rs5JJLpuddLbDKge8","k":"stop"},{"time":"","name":"瓦瓦洛市場自由行","note":"","hours":"","off":"","url":"","k":"free","picks":[{"time":"","name":"Rivers & Roads","note":"選物店","hours":"12:30–19:30","off":"","url":"https://maps.app.goo.gl/6UShFVc8D2mYSpK1A","cat":"雜貨"},{"time":"","name":"Waroros Market","note":"瓦瓦洛市場","hours":"08:30–18:00","off":"","url":"https://maps.app.goo.gl/E9QDeVsUV3MLmnKo9","cat":"其他"},{"time":"","name":"Mahasaan","note":"藤編店","hours":"09:00–17:30","off":"","url":"https://maps.app.goo.gl/sEVmnxPT79QaFKBN6","cat":"雜貨"},{"time":"","name":"Building A","note":"Dirty Coconut*、斑斕糕","hours":"08:00–17:00","off":"","url":"https://maps.app.goo.gl/7Dqb1M5nZYpCXbP77","cat":"咖啡甜點"},{"time":"","name":"รังษิมา เซรามิค สาขา กำแพงดิน เชียงใหม่","note":"陶瓷用品店","hours":"09:30–19:00","off":"日休","url":"https://maps.app.goo.gl/v4bCwL9UwgTge4Fu7","cat":"雜貨"}]},{"time":"17:30","name":"晚餐：B Samcook Home16","note":"","hours":"11:00–20:30","off":"一休","url":"https://maps.app.goo.gl/uqMSCHM1UfqAQbRk8","k":"stop","book":true},{"time":"","name":"入住：Mavieng 私人別墅","note":"","hours":"","off":"","url":"https://maps.app.goo.gl/hPZtRWdL6HsaFgjs6","k":"stay"}]},{"key":"01/09","wd":"六","items":[{"time":"","name":"Bamboo Saturday Market (Nana Jungle)","note":"麵包市集","hours":"07:00–11:00","off":"僅六","url":"https://maps.app.goo.gl/R7JBAudFQ5rwnTkk6","k":"stop"},{"time":"","name":"Jing Jai Market Chiang Mai","note":"真心市集","hours":"09:00–16:00","off":"","url":"https://maps.app.goo.gl/ndpK3Kc8m974Lag86","k":"stop"},{"time":"","name":"午餐：Neng Roasted Pork","note":"脆皮烤豬、烤雞","hours":"10:30–22:00","off":"","url":"https://maps.app.goo.gl/51kS2kUDKx5Lk93Y6","k":"stop"},{"time":"","name":"濱河區自由行","note":"","hours":"","off":"","url":"","k":"free","picks":[{"time":"","name":"SBTYL Chiang Mai","note":"選物店","hours":"14:00–18:30","off":"日休","url":"https://maps.app.goo.gl/VdzNVa1JjGhP3uPGA","cat":"雜貨"},{"time":"","name":"Favs Selected","note":"選物店","hours":"11:00–19:00","off":"","url":"https://maps.app.goo.gl/wBJ1E5Pt2i7EEnVZ8","cat":"雜貨"},{"time":"","name":"周桂發","note":"藤編店","hours":"09:00–17:30","off":"","url":"https://maps.app.goo.gl/AP2RfQ1B3PZ12aF5A","cat":"雜貨"},{"time":"","name":"Brewginning Coffee","note":"咖啡*","hours":"07:00–19:00","off":"","url":"https://maps.app.goo.gl/zEyi95kdrV3UChA27","cat":"咖啡甜點"},{"time":"","name":"GRAPH X","note":"咖啡*、特調","hours":"09:00–17:00","off":"","url":"https://maps.app.goo.gl/hiqdJSfov4DpbWFf8","cat":"咖啡甜點"},{"time":"","name":"Lonewanderer Store","note":"選物店","hours":"13:00–19:30","off":"日休","url":"https://maps.app.goo.gl/UdDrC3nffxHRqk7n7","cat":"雜貨"}]},{"time":"19:30","name":"晚餐：Ekachan The Wisdom of Ethnic Thai Cuisine","note":"訂位：John","hours":"17:00–22:00","off":"","url":"https://maps.app.goo.gl/TrNM4DcXo1hgr5ec9","k":"stop","book":true},{"time":"","name":"入住：Mavieng 私人別墅","note":"","hours":"","off":"","url":"https://maps.app.goo.gl/hPZtRWdL6HsaFgjs6","k":"stay"}]},{"key":"01/10","wd":"日","items":[{"time":"","name":"Nong Ho Flea Market","note":"跳蚤市集，攤販大約中午就會收","hours":"07:00–14:00","off":"僅六日","url":"https://maps.app.goo.gl/4s6JWk22NeaAJhcP9","k":"stop"},{"time":"","name":"Street Coffee Crew","note":"咖啡*","hours":"08:00–17:00","off":"","url":"https://maps.app.goo.gl/BjWo1q7eqMtbsqRU6","k":"stop"},{"time":"","name":"Artisan sourdough by apple fahey","note":"麵包店／酸種麵包","hours":"08:00–16:30","off":"一二休","url":"https://maps.app.goo.gl/wbhtNLUH1kkR1f189","k":"stop"},{"time":"","name":"Baan Kang Wat 藝術村","note":"","hours":"10:00–18:00","off":"一二三休","url":"https://maps.app.goo.gl/N53FAgaGknaYFMpR6","k":"stop"},{"time":"","name":"ENOUGH FOR LIFE","note":"選物店","hours":"08:30–17:00","off":"","url":"https://maps.app.goo.gl/g96UU3pY3kfoxrdt7","k":"stop"},{"time":"","name":"週日夜市","note":"","hours":"","off":"僅日","url":"","k":"stop"},{"time":"","name":"入住：Mavieng 私人別墅","note":"","hours":"","off":"","url":"https://maps.app.goo.gl/hPZtRWdL6HsaFgjs6","k":"stay"}]},{"key":"01/11","wd":"一","items":[{"time":"","name":"BOB Coffee","note":"民宿旁咖啡廳","hours":"08:00–18:00","off":"","url":"https://maps.app.goo.gl/Acuj4orsHrncxKGL8","k":"stop"},{"time":"","name":"Siri Wattana Market","note":"傳統市場","hours":"06:00–20:00","off":"","url":"https://maps.app.goo.gl/gZEw3vDEkWJaynL89","k":"stop"},{"time":"","name":"午餐：Nam Ngiao yong @Tanin Market","note":"米其林泰北米線","hours":"08:00–17:30","off":"","url":"https://maps.app.goo.gl/L8FZsFVMcSnPm99N9","k":"stop"},{"time":"","name":"Khao Soi Maesai","note":"米其林咖哩麵","hours":"08:00–16:00","off":"日休","url":"https://maps.app.goo.gl/8BC4nRCzr9v1CVvg8","k":"stop"},{"time":"","name":"自由行","note":"","hours":"","off":"","url":"","k":"free","picks":[{"time":"","name":"Chang Phuak Market","note":"北門夜市","hours":"18:00–00:00","off":"","url":"https://maps.app.goo.gl/G7mMehSb13tomgSK7","cat":"其他"}]},{"time":"","name":"入住：Mavieng 私人別墅","note":"","hours":"","off":"","url":"https://maps.app.goo.gl/hPZtRWdL6HsaFgjs6","k":"stay"}]},{"key":"01/12","wd":"二","items":[{"time":"","name":"Magic Brew Coffee","note":"泰奶","hours":"07:00–16:00","off":"三休","url":"https://maps.app.goo.gl/7wriMHAnLKr2XJjH6","k":"stop"},{"time":"09:00","name":"CHECK OUT 前往機場","note":"","hours":"","off":"","url":"","k":"move"},{"time":"09:30","name":"清邁機場－桃園國際機場","note":"CI852：CNX-TPE 11:25-15:55","hours":"","off":"","url":"","k":"move"}]}]};
+var tabs=document.getElementById('tabs'),view=document.getElementById('view'),CATS=['咖啡甜點','餐廳','雜貨','其他'];
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function closed(it,wd){
+  var t=it.off+' '+it.note,re=/([一二三四五六日]+)(?:定)?休(?!息)/g,m;
+  while((m=re.exec(t)))if(m[1].indexOf(wd)>-1)return true;
+  var o=/僅([一二三四五六日]+)/.exec(t);return !!o&&o[1].indexOf(wd)<0;
+}
+function name(it){return /^https:\/\//.test(it.url)?'<a target="_blank" rel="noopener" href="'+esc(it.url)+'">'+esc(it.name)+'</a>':esc(it.name)}
+function body(it,wd){
+  var shut=closed(it,wd),meta=[it.hours,it.off,it.note].filter(function(x,i,a){return x&&a.indexOf(x)===i&&!(i===2&&it.off&&x.indexOf(it.off)>-1)}).join('・');
+  return '<div class="name">'+(shut?'<span class="tag off">本日公休</span>':'')+(it.book?'<span class="tag">已訂位</span>':'')+name(it)+'</div>'+(meta?'<div class="meta">'+esc(meta)+'</div>':'');
+}
+function free(it,wd){
+  var h='<section class="free"><h3>'+esc(it.name)+'</h3>'+(it.picks.length?'<div class="meta">推薦去處，想去哪就去哪</div>':'<div class="meta">'+esc([it.note,it.hours].filter(Boolean).join('・'))+'</div>');
+  CATS.forEach(function(c){
+    var xs=it.picks.filter(function(p){return p.cat===c});if(!xs.length)return;
+    h+='<h4>'+c+'</h4>'+xs.map(function(p){return '<div class="pick'+(closed(p,wd)?' closed':'')+'">'+body(p,wd)+'</div>'}).join('');
+  });
+  return h+'</section>';
+}
+function show(i,scroll){
+  var d=G.days[i];
+  [].forEach.call(tabs.children,function(b,j){b.setAttribute('aria-selected',j===i)});
+  view.innerHTML='<h2>'+d.key+'（'+d.wd+'）</h2>'+d.items.map(function(it){
+    return it.k==='free'?free(it,d.wd):'<div class="stop '+it.k+'"><div class="time">'+esc(it.time)+'</div><div>'+body(it,d.wd)+'</div></div>';
+  }).join('');
+  var b=tabs.children[i];tabs.scrollTo({left:b.offsetLeft-tabs.offsetLeft-(tabs.clientWidth-b.offsetWidth)/2});
+  if(scroll){history.replaceState(null,'','#d'+(i+1));var top=document.querySelector('nav').offsetTop;if(window.scrollY>top)window.scrollTo(0,top)}
+}
+if(G.days){
+  G.days.forEach(function(d,i){var b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.innerHTML='<b>'+d.key+'</b>'+d.wd;b.onclick=function(){show(i,true)};tabs.appendChild(b)});
+  var p={};try{new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Bangkok',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()).forEach(function(x){p[x.type]=x.value})}catch(e){}
+  var today=G.days.map(function(d){return d.key}).indexOf(p.month+'/'+p.day),m=/^#d(\d+)$/.exec(location.hash);
+  show(m&&G.days[m[1]-1]?m[1]-1:(p.year==='2027'&&today>-1?today:0));
+}
+</script>
+</body>
+</html>
