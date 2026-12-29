@@ -63,7 +63,7 @@ def parse(path):
         it=dict(time=tm(r),name=name,note=note,hours=s(head['營業時間'],r),
                 off=off if re.search('休|僅',off) and '待確認' not in off else '',url=links.get(f'C{r}') or '')
         if name.endswith(('自由行','附近')):  # 「…附近」 is a sub-heading that groups the same way
-            it.update(k='free',picks=[],name=name.replace('平河區','濱河區'));free=it;cur['items'].append(it);continue
+            it.update(k='free',picks=[]);free=it;cur['items'].append(it);continue
         if r in blue and free is not None:
             it['cat']=kind_of(name,note);free['picks'].append(it);continue
         free=None
